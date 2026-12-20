@@ -106,7 +106,9 @@ void KAV_A3XX_RUDDER_LCD::clearDigit(uint8_t address)
 void KAV_A3XX_RUDDER_LCD::setLeft(bool enabled)
 {
     if (enabled) {
-        getDigitPattern(buffer, DIGIT_LR, (char*)"L", 1);
+        // 'R' uses the decimal point segment for its diagonal leg,
+        // so clear it as well when switching from 'R' to 'L'
+        getDigitPattern(buffer, DIGIT_LR, (char*)"L", 1, (1<<0));
     } else {
         // enable also clearing the decimal point if 'R' was displayed before
         getDigitPattern(buffer, DIGIT_LR, (char*)" ", 1,(1<<0));
